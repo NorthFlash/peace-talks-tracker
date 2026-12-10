@@ -471,6 +471,12 @@ html.anim .ml li.in{opacity:1;transform:none}
 @media (forced-colors:active){
   .vz-b-pin:focus-visible{outline:2px solid CanvasText}
 }
+
+.pdocs{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.pdocs li{position:relative;padding-left:20px;line-height:1.45}
+.pdocs li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:3px;background:var(--c)}
+.side p.em{color:var(--mute)}
+.plans .side h4{margin:0 0 4px;font-family:var(--sans);font-size:14px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -946,6 +952,7 @@ const DEC_EV=[["2026-12-01", "plan", "none", ["AP (WSB-TV)", "https://www.wsbtv.
 {const S={"ru": {"tSwapS": "с обмена пленными", "tTPS": "с встречи Трампа и Путина", "tNextNoS": "Дата раунда не назначена"}, "uk": {"tSwapS": "від обміну полоненими", "tTPS": "від зустрічі Трампа й Путіна", "tNextNoS": "Дату раунду не призначено"}, "en": {"tSwapS": "since a POW swap", "tTPS": "since Trump met Putin", "tNextNoS": "Next round: no date"}};for(const l in S)Object.assign(UI[l],S[l]);}
 {const V={"ru": {"mapSub": "Каждая точка — встреча в этом году, цвет — формат. Нажмите на место, чтобы открыть его встречи в хронологии."}, "uk": {"mapSub": "Кожна точка — зустріч у цьому році, колір — формат. Натисніть на місце, щоб відкрити його зустрічі в хронології."}, "en": {"mapSub": "Each dot is a meeting in that year; colour shows the format. Tap a place to open its meetings in the timeline."}};for(const l in V)Object.assign(UI[l],V[l]);}
 {const V2={"ru": {"vAll": "Все места ({n})", "vLess": "Свернуть"}, "uk": {"vAll": "Усі місця ({n})", "vLess": "Згорнути"}, "en": {"vAll": "All places ({n})", "vLess": "Show fewer"}};for(const l in V2)Object.assign(UI[l],V2[l]);}
+{const PD={"ru": {"plansDocs": [["План США («28 пунктов»)", "ноябрь 2025; по данным СМИ"], ["План Украины («20 пунктов»)", "согласован с США, декабрь 2025"], ["Меморандум России", "Стамбул, июнь 2025"]], "plansIntro": "Что предлагает каждый из трёх документов по тем же 12 темам.", "plansNone": "— в документе нет"}, "uk": {"plansDocs": [["План США («28 пунктів»)", "листопад 2025; за даними ЗМІ"], ["План України («20 пунктів»)", "погоджений зі США, грудень 2025"], ["Меморандум Росії", "Стамбул, червень 2025"]], "plansIntro": "Що пропонує кожен із трьох документів за тими самими 12 темами.", "plansNone": "— у документі немає"}, "en": {"plansDocs": [["US plan (“28 points”)", "Nov 2025; per media"], ["Ukraine’s plan (“20 points”)", "agreed with the US, Dec 2025"], ["Russia’s memorandum", "Istanbul, June 2025"]], "plansIntro": "What each of the three documents proposes on the same 12 issues.", "plansNone": "— not in the document"}};for(const l in PD)Object.assign(UI[l],PD[l]);}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LL='peacetrack.lang';
@@ -1140,9 +1147,9 @@ const statics=()=>{
   [[L.colRu,'var(--ru)',dm[0]],[L.colUa,'var(--ua)',dm[1]]].map(x=>'<div class="side" style="--c:'+x[1]+'"><h4>'+esc(x[0])+'</h4><p>'+esc(x[2])+'</p></div>').join('')+
   '</div><p class="gapl"><b>'+esc(L.gapL)+'</b> '+esc(dm[2])+'</p>'+
   (hs.length?'<details class="hist"><summary>'+esc(L.hist)+' · '+hs.length+'</summary><ol>'+hs.map(h=>'<li class="'+(h[1]>CHG_FROM?'nw':'')+'" style="--c:'+SIDEC[h[2]]+'"><time>'+esc(fmtD(h[1])+' '+h[1].slice(0,4))+'</time><b>'+esc(sideName(h[2]))+'.</b> '+esc(h[li])+'</li>').join('')+'</ol></details>':'')+'</div>'}).join('');
- const cols=L.plansCols,cc=['var(--us)','var(--ua)','var(--ru)'];
- $('#plans').innerHTML='<div class="pr ph"><span>'+esc(L.plansTopic)+'</span>'+cols.map((c,i)=>'<div style="--c:'+cc[i]+'"><b>'+esc(c[0])+'</b>'+esc(c[1])+'</div>').join('')+'</div>'+
-  PLANS.map((p,i)=>'<div class="pr"><h4>'+esc(TOPICS[lang][i][0])+'</h4>'+p[lang].map((x,j)=>'<div class="pc'+(x==='—'?' em':'')+'" style="--c:'+cc[j]+'"><b class="pl">'+esc(cols[j][0])+'</b>'+esc(x)+'</div>').join('')+'</div>').join('')+
+ const cc=['var(--us)','var(--ua)','var(--ru)'],od=[2,1,0],dn=L.plansDocs;
+ $('#plans').innerHTML='<p class="status">'+esc(L.plansIntro)+'</p><ul class="pdocs">'+od.map(j=>'<li style="--c:'+cc[j]+'"><b>'+esc(dn[j][0])+'</b> — '+esc(dn[j][1])+'</li>').join('')+'</ul>'+
+  PLANS.map((p,i)=>'<div class="topic"><h3>'+esc(TOPICS[lang][i][0])+'</h3><div class="sides">'+od.map(j=>{const x=p[lang][j];return '<div class="side" style="--c:'+cc[j]+'"><h4>'+esc(dn[j][0])+'</h4><p'+(x==='—'?' class="em"':'')+'>'+esc(x==='—'?L.plansNone:x)+'</p></div>'}).join('')+'</div></div>').join('')+
   '<p class="pnote">'+esc(L.plansNote)+'</p>';
  const evs=all();
  $('#ppl').innerHTML=PPL[lang].map(g=>'<div class="grp" style="--c:'+g[1]+'"><h3>'+esc(g[0])+'</h3><ul>'+g[2].map(p=>{const st=stem(p[0]),n=st.length>2?evs.filter(e=>hay(e).includes(st)).length:0;
