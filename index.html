@@ -73,7 +73,8 @@ button,input,select,textarea{font:inherit;font-size:16px}
 .now .nk i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 .now .nd{display:flex;gap:6px}
-.now .dg{display:grid;place-items:center;min-width:.74em;padding:2px .1em 0;font-family:var(--serif);font-weight:700;font-size:clamp(56px,8vw,92px);line-height:1.05;color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:10px;font-variant-numeric:tabular-nums}
+.now .dg{display:block;text-align:center;min-width:.74em;padding:.05em .1em;font-family:"Times New Roman",Times,"Liberation Serif","PT Serif",serif;font-weight:700;font-size:clamp(56px,8vw,92px);line-height:1;color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:10px;font-variant-numeric:lining-nums tabular-nums}
+@supports (text-box:trim-both cap alphabetic){.now .dg{text-box:trim-both cap alphabetic;padding:.22em .1em}}
 .now .nt{display:flex;flex-direction:column;gap:8px}
 .now .nl{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.2}
 .now .nm{margin:0;padding-top:8px;border-top:1px solid var(--line);font-size:15px;color:var(--mute);line-height:1.5;display:flex;flex-wrap:wrap;gap:2px 24px}
